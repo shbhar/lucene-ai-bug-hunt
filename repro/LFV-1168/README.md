@@ -1,4 +1,4 @@
-# PackedInts' int[] -&gt; byte[] encoder writes wrong bytes at 33 to 64 bits per value, because BulkOperationPacked.encode(int[], .., byte[], ..) shifts an int and Java takes an int shift count mod 32: the value 1 at 64 bits is written as 0x0000000100000001; latent, no Lucene code encodes int[] this way (since 4.2.0)
+# PackedInts' int[] -&gt; byte[] encoder writes wrong bytes at 33 to 64 bits per value, because BulkOperationPacked.encode(int[], .., byte[], ..) shifts an int and Java takes an int shift count mod 32: the value 1 at 64 bits is written as 0x0000000100000001; latent, no Lucene code was found that encodes int[] at these widths (since 4.2.0)
 
 Finding LFV-1168 · Area: util / packed (PackedInts bulk encoders: BulkOperationPacked.encode(int[] -> byte[])) · Priority: low · Impact: minor · Novelty: new
 
@@ -21,7 +21,7 @@ You get the PACKED encoder for 64 bits per value from PackedInts.getEncoder and 
 
 ## Run it
 
-- Tested on Lucene main 82cf7465bb8f (a commit of 2026-11-26): still reproduces.
+- Tested on Lucene main 9e9140c43b08 (a commit of 2026-11-27): still reproduces.
 - Tested on Lucene main 5adff78bb168 (a commit of 2026-11-02): reproduced.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).
 - Seeds: a rerun with the same seed replays the same random choices. Assertions off (-da -dsa -Dtests.asserts=false) is the production-like setting.

@@ -1,4 +1,4 @@
-# With the Panama vector provider, NumericDocValues.rangeIntoBitSet on a dense default-codec field sets bits for a reversed, and therefore empty, doc range [fromDoc, toDoc) with fromDoc &gt; toDoc, where the scalar provider and every other implementation set none (since 10.5.0)
+# With the Panama vector provider, NumericDocValues.rangeIntoBitSet on a dense default-codec field sets bits for a reversed, and therefore empty, doc range [fromDoc, toDoc) with fromDoc &gt; toDoc, where the scalar provider, the default per-doc loop and Lucene90's multi-valued sorted-numeric overrides set none (since 10.5.0)
 
 Finding LFV-1145 · Area: codecs / doc values bulk range scan (Lucene90DocValuesProducer dense paths -> internal vectorization PanamaDocValuesRangeSupport) · Priority: low · Impact: minor · Novelty: new
 
@@ -8,7 +8,7 @@ AI-assisted finding, confirmed by automated checks, not yet triaged by a human L
 
 ## What it shows
 
-You index 32 documents with NumericDocValuesField values 0..31 on the default codec (a dense field), run the JVM with the vector incubator module enabled, and call NumericDocValues.rangeIntoBitSet(20, 13, Long.MIN_VALUE, Long.MAX_VALUE, bits, 0); you expect no bit to be set, because the javadoc defines the result as the doc IDs in [fromDoc, toDoc), which is empty here, and the scalar provider, the default per-doc loop and Lucene90's own sorted-numeric overrides all set nothing. With the Panama provider doc 12 is set, with no error under -ea or -da. PanamaDocValuesRangeSupport.rangeIntoBitSet has no empty-range guard: loopBound = fromDoc + LONG_SPECIES.loopBound(toDoc - fromDoc) rounds the negative length down to a multiple of the lane count and lands below toDoc, the SIMD loop is skipped, and the scalar tail tests and sets the docs in [loopBound, toDoc) that were never requested (for [10, 5) with 4 lanes: docs 2, 3 and 4).
+You index 32 documents with NumericDocValuesField values 0..31 on the default codec (a dense field), run the JVM with the vector incubator module enabled, and call NumericDocValues.rangeIntoBitSet(20, 13, Long.MIN_VALUE, Long.MAX_VALUE, bits, 0); you expect no bit to be set, because the javadoc defines the result as the doc IDs in [fromDoc, toDoc), which is empty here, and the scalar provider, the default per-doc loop and Lucene90's own multi-valued sorted-numeric overrides all set nothing. With the Panama provider doc 12 is set, with no error under -ea or -da. PanamaDocValuesRangeSupport.rangeIntoBitSet has no empty-range guard: loopBound = fromDoc + LONG_SPECIES.loopBound(toDoc - fromDoc) rounds the negative length down to a multiple of the lane count and lands below toDoc, the SIMD loop is skipped, and the scalar tail tests and sets the docs in [loopBound, toDoc) that were never requested (for [10, 5) with 4 lanes: docs 2, 3 and 4).
 
 ## Expected vs actual
 
@@ -21,8 +21,9 @@ You index 32 documents with NumericDocValuesField values 0..31 on the default co
 
 ## Run it
 
-- Tested on Lucene main 82cf7465bb8f (a commit of 2026-11-26): still reproduces.
+- Tested on Lucene main 9e9140c43b08 (a commit of 2026-11-27): still reproduces.
 - Tested on Lucene main 5adff78bb168 (a commit of 2026-11-02): reproduced.
+- The finding shows only with Lucene's Panama (SIMD) provider. The commands below enable it for the test JVM (--add-modules jdk.incubator.vector). For the Gradle alternative at the end of this page the module is lucene/core, and the command needs -Ptests.defaultvectorization=true: ./gradlew :lucene:core:test --tests org.apache.lucene.index.TestReversedRangeIntoBitSet -Ptests.seed=DEADBEEF -Ptests.defaultvectorization=true fails with java.lang.AssertionError: expected:&lt;0&gt; but was:&lt;1&gt;, and without that property Lucene's local default test options run the scalar provider and the test passes (both run on main 9e9140c43b08 on 2026-11-29).
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).
 - Seeds: a rerun with the same seed replays the same random choices. Assertions off (-da -dsa -Dtests.asserts=false) is the production-like setting.
 

@@ -1,6 +1,6 @@
 # A failed NRT reader open (DirectoryReader.open(IndexWriter), openIfChanged over the writer, or a SearcherManager/ReaderManager refresh) whose IndexWriterConfig leaf sorter throws never releases the IndexFileDeleter reference it took, so the still-open writer keeps every segment file of that point in time on disk for the rest of its life
 
-Finding LFV-1067 · Area: core / NRT reader open from IndexWriter (StandardDirectoryReader.open(IndexWriter, ...) failure path, with an IndexWriterConfig leaf sorter, LUCENE-9507) · Priority: low · Impact: minor · Novelty: new
+Finding LFV-1067 · Area: core / index NRT reader open from IndexWriter (StandardDirectoryReader.open(IndexWriter, ...) failure path, with an IndexWriterConfig leaf sorter, LUCENE-9507) · Priority: low · Impact: minor · Novelty: new
 
 Finding page: [https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-1067.html](https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-1067.html)
 
@@ -21,7 +21,7 @@ You set a leaf sorter on IndexWriterConfig and open an NRT reader from the write
 
 ## Run it
 
-- Tested on Lucene main 82cf7465bb8f (a commit of 2026-11-26): still reproduces.
+- Tested on Lucene main 9e9140c43b08 (a commit of 2026-11-27): still reproduces.
 - Tested on Lucene main 645d4fe14a20 (a commit of 2026-10-28): reproduced.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).
 - Seeds: a rerun with the same seed replays the same random choices. Assertions off (-da -dsa -Dtests.asserts=false) is the production-like setting.

@@ -21,7 +21,7 @@ You read the class javadoc of the new AlbanianNormalizationFilter, which says th
 
 ## Run it
 
-- Tested on Lucene main 82cf7465bb8f (a commit of 2026-11-26): still reproduces.
+- Tested on Lucene main 9e9140c43b08 (a commit of 2026-11-27): still reproduces.
 - Tested on Lucene branch_11x 3221dd4cf3a1 (a commit of 2026-11-20): reproduced.
 - A branch_11x checkout builds 11.0.0-SNAPSHOT jars, so set V=11.0.0-SNAPSHOT there. The test asserts what the filter's class javadoc says ('cfare') to show the mismatch; it is not a regression test: the package's own test TestAlbanianNormalizer expects 'qfare' for the same word, and the q folding is intended.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).

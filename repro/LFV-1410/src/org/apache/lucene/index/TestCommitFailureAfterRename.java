@@ -51,6 +51,8 @@ public class TestCommitFailureAfterRename extends LuceneTestCase {
       w.addDocument(new Document());
       w.prepareCommit();
       w.forceMerge(1);
+      // Let the merge thread of forceMerge(1) end first: its last steps are no part of this test.
+      ((ConcurrentMergeScheduler) w.getConfig().getMergeScheduler()).sync();
       armed[0] = true;
       expectThrows(RuntimeException.class, w::commit);
       assertNotNull(w.getTragicException());

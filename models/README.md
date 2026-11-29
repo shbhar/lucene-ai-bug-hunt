@@ -167,7 +167,7 @@ The small text models (TLA+, Alloy, SMT-LIB, Dafny) and Python scripts (SMT quer
 | [store-cross-impl-differential](store-cross-impl-differential/) | Python | LFV-492 |
 | [storedfields-compressing](storedfields-compressing/) | Python | LFV-172, LFV-186, LFV-163 |
 | [study-automaton-verification](study-automaton-verification/) | TLA+/TLC, Dafny | LFV-049, LFV-055, LFV-057, LFV-062 |
-| [study-bkd-points-proof](study-bkd-points-proof/) | Dafny, Python | LFV-006, LFV-050, LFV-059 |
+| [study-bkd-points-proof](study-bkd-points-proof/) | Dafny, Python | LFV-006, LFV-050, LFV-059, LFV-051 |
 | [study-fst-verification](study-fst-verification/) | Alloy, Dafny, Python | LFV-052, LFV-007, LFV-070, LFV-067 |
 | [study-hnsw-concurrent-merge](study-hnsw-concurrent-merge/) | TLA+/TLC, Python | LFV-005, LFV-061, LFV-068 |
 | [study-overflow-at-scale](study-overflow-at-scale/) | SMT-LIB (Z3/cvc5), Python | LFV-048, LFV-003, LFV-058, LFV-066, LFV-069 |

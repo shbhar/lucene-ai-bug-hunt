@@ -21,7 +21,7 @@ You enable an InfoStream on an IndexWriter, and the logging sink throws a Runtim
 
 ## Run it
 
-- Tested on Lucene main 82cf7465bb8f (a commit of 2026-11-26): still reproduces.
+- Tested on Lucene main 9e9140c43b08 (a commit of 2026-11-27): still reproduces.
 - Tested on Lucene main e1faeba08bde (a commit of 2026-11-02): reproduced.
 - Recorded outcome of run 1 on Lucene main e1faeba08bde: 1 test(s) run, 1 failed (testFlushesAfterCommitFailedOnLogMessage).
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).

@@ -22,7 +22,7 @@ Expected (javadoc): Version, an Int64 equal to `SegmentInfos#getVersion` (2 for 
 
 ## Run it
 
-- Tested on Lucene main 82cf7465bb8f (a commit of 2026-11-26): still reproduces.
+- Tested on Lucene main 9e9140c43b08 (a commit of 2026-11-27): still reproduces.
 - Tested on Lucene main 645d4fe14a20 (a commit of 2026-10-28): reproduced.
 - Recorded outcome of run 1 on Lucene main 645d4fe14a20: 1 test(s) run, 1 failed.
 - The number in the failure message is the IndexCreatedVersionMajor vInt, which for the new index of this test is the major version of the build that runs it, so the message follows the build: the line Expected vs actual above quotes the recorded run of 2026-10-29 on main 645d4fe14a20 (11.0.0-SNAPSHOT), 'but was:&lt;11&gt;'; on main 21ea340c1c27 (12.0.0-SNAPSHOT), run on 2026-11-26, the test fails with 'Version expected:&lt;2&gt; but was:&lt;12&gt;'. Each of the two runs gave the same message with and without assertions.

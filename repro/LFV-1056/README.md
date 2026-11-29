@@ -1,6 +1,6 @@
 # With beamWidth = 1, which the HNSW formats accept, every HnswGraphBuilder sizes its level-0 merge queue min(beamWidth / 2, M * 3) = 0 and throws, so building any HNSW graph fails and a merge closes the IndexWriter (since 10.2.0)
 
-Finding LFV-1056 · Area: core / HNSW graph construction (util/hnsw HnswGraphBuilder constructor; codecs/lucene99 Lucene99HnswVectorsFormat beamWidth range) · Priority: low · Impact: crash · Novelty: new
+Finding LFV-1056 · Area: core / util.hnsw: HNSW graph construction (util/hnsw HnswGraphBuilder constructor; codecs/lucene99 Lucene99HnswVectorsFormat beamWidth range) · Priority: low · Impact: crash · Novelty: new
 
 Finding page: [https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-1056.html](https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-1056.html)
 
@@ -21,7 +21,7 @@ You configure a vector field with an HNSW format and beamWidth = 1, the smallest
 
 ## Run it
 
-- Tested on Lucene main 82cf7465bb8f (a commit of 2026-11-26): still reproduces.
+- Tested on Lucene main 9e9140c43b08 (a commit of 2026-11-27): still reproduces.
 - Tested on Lucene main 645d4fe14a20 (a commit of 2026-10-28): reproduced.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).
 - Seeds: a rerun with the same seed replays the same random choices. Assertions off (-da -dsa -Dtests.asserts=false) is the production-like setting.

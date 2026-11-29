@@ -22,7 +22,7 @@ Expected 7 groups (the documented example), actual 10 (`expected:<7> but was:<10
 
 ## Run it
 
-- Tested on Lucene main 82cf7465bb8f (a commit of 2026-11-26): still reproduces.
+- Tested on Lucene main 9e9140c43b08 (a commit of 2026-11-27): still reproduces.
 - Tested on Lucene main 645d4fe14a20 (a commit of 2026-10-28): reproduced.
 - Recorded outcome of run 1 on Lucene main 645d4fe14a20: 1 test(s) run, 1 failed.
 - Since #17066 (main 1640b5c394de, 2026-11-24; branch_11x 8a72db074350, 2026-11-25) the package overview of main and of branch_11x no longer has the sentence. The test asserts the sentence's 7 groups, and #17066 changed no code, so the test still fails on builds of both with the message of the line Expected vs actual above (run on 2026-11-25 on main 8506598d7a98 as printed and on branch_11x 55ef56a69344 with V=11.0.0-SNAPSHOT, with and without assertions): there it shows what the collector manager returns, not a sentence that the build's documentation still has. The 10.6.0 release has both the sentence and the behaviour: put lucene-core-10.6.0.jar, lucene-codecs-10.6.0.jar, lucene-test-framework-10.6.0.jar, lucene-grouping-10.6.0.jar and lucene-queries-10.6.0.jar (Maven Central, org.apache.lucene) in place of the five $LUCENE jars and set V=10.6.0; the test fails the same way.

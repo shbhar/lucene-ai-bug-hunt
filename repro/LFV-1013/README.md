@@ -1,6 +1,6 @@
 # Four Lucene test methods never run because their names do not start with lowercase 'test' (TestXYRectangle.tesInvalidMinMaxX/Y, TestOperations.TestOptionalOptionalAcceptsState0, TestCommonGramsFilter.TestFirstAndLastStopWord); the two TestXYRectangle ones would also fail if run, because they look for '5 &gt; 4' while XYRectangle reports '5.0 &gt; 4.0', so XYRectangle's reversed-bounds check has had no running test since 2020
 
-Finding LFV-1013 · Area: tests / test-method discovery (core geo TestXYRectangle, core automaton TestOperations, analysis-common TestCommonGramsFilter) · Priority: low · Impact: minor · Novelty: new
+Finding LFV-1013 · Area: test sources / test-method discovery (core geo TestXYRectangle, core automaton TestOperations, analysis-common TestCommonGramsFilter) · Priority: low · Impact: minor · Novelty: new
 
 Finding page: [https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-1013.html](https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-1013.html)
 
@@ -22,7 +22,7 @@ Expected: every public no-arg instance method of the three classes is among the 
 
 ## Run it
 
-- Tested on Lucene main 82cf7465bb8f (a commit of 2026-11-26): still reproduces.
+- Tested on Lucene main 9e9140c43b08 (a commit of 2026-11-27): still reproduces.
 - Tested on Lucene main 645d4fe14a20 (a commit of 2026-10-28): reproduced.
 - Recorded outcome of run 1 on Lucene main 645d4fe14a20: 1 test(s) run, 1 failed.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).

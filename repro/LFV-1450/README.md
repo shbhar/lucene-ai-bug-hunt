@@ -1,6 +1,6 @@
 # QuantizedByteVectorValues.getCorrectiveTerms' javadoc calls the third EUCLIDEAN corrective term 'the l2norm of the centered vector', but OptimizedScalarQuantizer stores, and Lucene104ScalarQuantizedVectorScorer requires, the squared l2norm, so an implementer who supplies the documented value gets wrong EUCLIDEAN scores from Lucene's public scorer (1/6 instead of 1/26 for a centered vector (3, 4)); javadoc only, the code is intended; since 10.4.0
 
-Finding LFV-1450 · Area: core / vector quantization (util.quantization QuantizedByteVectorValues.getCorrectiveTerms javadoc vs OptimizedScalarQuantizer and Lucene104ScalarQuantizedVectorScorer) · Priority: low · Impact: minor · Novelty: new
+Finding LFV-1450 · Area: core / util: vector quantization (util.quantization QuantizedByteVectorValues.getCorrectiveTerms javadoc vs OptimizedScalarQuantizer and Lucene104ScalarQuantizedVectorScorer) · Priority: low · Impact: minor · Novelty: new
 
 Finding page: [https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-1450.html](https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-1450.html)
 
@@ -21,7 +21,7 @@ You implement the public abstract QuantizedByteVectorValues for a EUCLIDEAN fiel
 
 ## Run it
 
-- Tested on Lucene main 82cf7465bb8f (a commit of 2026-11-26): still reproduces.
+- Tested on Lucene main 9e9140c43b08 (a commit of 2026-11-27): still reproduces.
 - Tested on Lucene main f794ff5a505c (a commit of 2026-11-06): reproduced.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).
 - Seeds: a rerun with the same seed replays the same random choices. Assertions off (-da -dsa -Dtests.asserts=false) is the production-like setting.

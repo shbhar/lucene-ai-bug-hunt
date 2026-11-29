@@ -9,6 +9,7 @@ These are the working models and scripts this part of the hunt used. Some encode
 - PointInSetQuery silently misses most matches on selectively indexed points (fewer index dimensions than data dimensions) (finding LFV-006; [repro](../../repro/LFV-006/), [finding page](https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-006.html))
 - Flexible StandardQueryParser: an exclusive int/long point bound at MAX/MIN wraps around, so the query matches every document with the field instead of none (finding LFV-050; [repro](../../repro/LFV-050/), [finding page](https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-050.html))
 - Flexible StandardQueryParser misses -0.0 documents for exclusive float/double bounds (finding LFV-059; [repro](../../repro/LFV-059/), [finding page](https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-059.html))
+- Sandbox histogram collector drops counts for values near Long.MAX_VALUE (finding LFV-051; [repro](../../repro/LFV-051/), [finding page](https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-051.html))
 
 ## Files
 
