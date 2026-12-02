@@ -21,7 +21,7 @@ You have an index first created by Lucene 8 whose documents Lucene 9 later re-in
 
 ## Run it
 
-- Tested on Lucene main 9e9140c43b08 (a commit of 2026-11-27): still reproduces.
+- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
 - Tested on Lucene main ea57360912ed (a commit of 2026-10-24): reproduced.
 - Fixtures: the test reads legacy8-exists.zip and legacy8-exists-merged.zip, an index created by Lucene 8.11.4 in which 9.12.3 deleted the one 8.x document and added the test's two documents, so that every segment has minVersion 9.12.3 (in the second one 9.12.3 then force-merged its own two segments), from its package on the class path. This site ships no binary index files, so the recipe first makes them with fixture-src/CreateWith8x.java, fixture-src/ReindexWith9x.java and the 8.11.4 and 9.12.3 release jars (Maven Central) and puts them in src/, which the run puts on the class path; without them every test fails for another reason.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).

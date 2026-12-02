@@ -4,7 +4,7 @@ Finding LFV-220 · Area: join / ToParentBlockJoinSortField nested sort (ToParent
 
 Finding page: [https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-220.html](https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-220.html)
 
-AI-assisted finding, confirmed by automated checks, not yet triaged by a human Lucene committer. This site files nothing upstream.
+AI-assisted finding, confirmed by automated checks. Upstream status: Fix in progress, by HoustonPutman (PR #17096, open when read on 2026-12-02) on 2026-11-30 (https://github.com/apache/lucene/pull/17096). PR #17096 (HoustonPutman, opened 2026-11-30: 'Fix ToParentBlockJoinSortField child missing value handling'; open when read on 2026-12-02) changes ToParentDocValues.java, TestBlockJoinSelector.java, TestBlockJoinSorting.java and CHANGES.txt; its description lists this defect: 'Siblings excluded by the child filter were counted as children with missing values'. This site files nothing upstream.
 
 ## What it shows
 
@@ -22,7 +22,7 @@ Expected `P2=d P1=y` (MIN over the type:a children, as on 10.4.0); actual: `P1=n
 
 ## Run it
 
-- Tested on Lucene main 9e9140c43b08 (a commit of 2026-11-27): still reproduces.
+- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
 - Tested on Lucene main 645d4fe14a20 (a commit of 2026-10-28): reproduced.
 - Recorded outcome of run 1 on Lucene main 645d4fe14a20: 1 test(s) run, 1 failed.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).

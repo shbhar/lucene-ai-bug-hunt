@@ -21,7 +21,7 @@ You create new UsageTrackingQueryCachingPolicy(715_827_883) (the same int overfl
 
 ## Run it
 
-- Tested on Lucene main 9e9140c43b08 (a commit of 2026-11-27): still reproduces.
+- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
 - Tested on Lucene main a9779ef3c193 (a commit of 2026-10-26): reproduced.
 - The Actual line quotes the JUnit form of the test, which the finding page shows. The main() class that the recipe runs reports the same hang as 'HANG: onUse call #2 of 3 did not return within 120 s' and exits with code 1.
 - How to read the outcome: a main() class that exits non-zero, with an exception or AssertionError, is the finding reproducing.

@@ -22,7 +22,7 @@ You index Brazilian Portuguese text with the stock BrazilianAnalyzer (or Brazili
 ## Run it
 
 - Tested on Lucene main a9779ef3c193 (a commit of 2026-10-26): reproduced.
-- This finding was re-run on Lucene main 9e9140c43b08 on 2026-11-27: it no longer reproduces there; in the commands below, V=12.0.0-SNAPSHOT on a build of main 9e9140c43b08.
+- This finding was re-run on Lucene main a20960887bdb on 2026-11-30: it no longer reproduces there; in the commands below, V=12.0.0-SNAPSHOT on a build of main a20960887bdb.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).
 - Seeds: a rerun with the same seed replays the same random choices. Assertions off (-da -dsa -Dtests.asserts=false) is the production-like setting.
 

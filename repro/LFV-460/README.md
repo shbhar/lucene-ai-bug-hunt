@@ -4,7 +4,7 @@ Finding LFV-460 · Area: index / IndexWriter statistics (soft deletes) · Priori
 
 Finding page: [https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-460.html](https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-460.html)
 
-AI-assisted finding, confirmed by automated checks. Upstream status: Fix in progress, by Di Wu (diwu-sf; open PR #17006) on 2026-11-07 (https://github.com/apache/lucene/pull/17006). Open PR #17006 (diwu-sf, opened 2026-11-07; last commit of 2026-11-10; open when read on 2026-11-26) lists this as its item 4: hasDeletions() returns false for a segment that only has soft deletes when the writer has no reader on it. hasDeletions() now asks numDeletedDocs(info) for every segment. On a build of the pull request at that commit our minimal repro and this finding's 17 other tests pass, -ea and -da; the repro fails on main 781025d6fe32. It does not cite this list. The owner (shbhar) linked this row there on 2026-11-07. This site files nothing upstream.
+AI-assisted finding, confirmed by automated checks. Upstream status: Fix in progress, by Di Wu (diwu-sf; PR #17006, open when read on 2026-12-02) on 2026-11-07 (https://github.com/apache/lucene/pull/17006). PR #17006 (diwu-sf, opened 2026-11-07; last commit of 2026-11-10; open when read on 2026-12-02) lists this as its item 4: hasDeletions() returns false for a segment that only has soft deletes when the writer has no reader on it. hasDeletions() now asks numDeletedDocs(info) for every segment. The repro fails on main 781025d6fe32 (run on 2026-11-14, with and without assertions). The pull request's description does not cite this list (read on 2026-12-01). The owner (shbhar) linked this row there on 2026-11-07. This site files nothing upstream.
 
 ## What it shows
 
@@ -22,7 +22,7 @@ Expected `true` (getDocStats maxDoc=2, numDocs=1); actual `false` (`expected:<tr
 
 ## Run it
 
-- Tested on Lucene main 9e9140c43b08 (a commit of 2026-11-27): still reproduces.
+- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
 - Tested on Lucene main 645d4fe14a20 (a commit of 2026-10-28): reproduced.
 - Recorded outcome of run 1 on Lucene main 645d4fe14a20: 1 test(s) run, 1 failed.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).

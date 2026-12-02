@@ -12,7 +12,7 @@ You build a global-ordinals join with JoinUtil.createJoinQuery and ScoreMode.Non
 
 ## Expected vs actual
 
-- Expected: Both joins score their one hit the same: 1.0 with and without `min = 2`, as on 10.6.0 and on branch_11x.
+- Expected: Both joins score their one hit the same: 1.0 with and without `min = 2`, as on 10.6.0 and on `branch_11x` at `daa54f2e0cd3` (run on 2026-11-14).
 - Actual: The join with `min = 2` scores the hit 0.0: `expected:<1.0> but was:<0.0>` at line 56, with assertions on and off.
 
 ## Files
@@ -21,7 +21,7 @@ You build a global-ordinals join with JoinUtil.createJoinQuery and ScoreMode.Non
 
 ## Run it
 
-- Tested on Lucene main 9e9140c43b08 (a commit of 2026-11-27): still reproduces.
+- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
 - Tested on Lucene main 781025d6fe32 (a commit of 2026-11-13): reproduced.
 - What the test does: it indexes one "to" document and two "from" documents that share one join value and compares the score of the ScoreMode.None join with min = 2 with the score of the same join without a min/max filter. It fails because the filtered join scores 0.0 where the unfiltered join scores 1.0. The effects on a boost, on explain() and on ranking named above follow from that score and are not part of this test. Only main has the change: on a build of branch_11x (run on 9d2b5a15427a, 2026-11-17) and on the 10.6.0 release the test passes, with assertions on and off; on main 9965d34e3c77 it fails as described.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).

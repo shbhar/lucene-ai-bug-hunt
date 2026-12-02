@@ -21,7 +21,7 @@ In no release when read on 2026-11-26: 10.6.0 does not have it; branch_11x 4e8fd
 
 ## Run it
 
-- Tested on Lucene main 9e9140c43b08 (a commit of 2026-11-27): still reproduces.
+- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
 - Tested on Lucene main 781025d6fe32 (a commit of 2026-11-13): reproduced.
 - In no release when read on 2026-11-26: the test fails on Lucene main and on branch_11x (daa54f2e0cd3 and 4e8fd3dc3bc4), with and without assertions, and passes on the 10.6.0 release jars. What the test does: with reader pooling off (IndexWriterConfig.setReaderPooling(false)), no near-real-time reader opened from the writer and a directory that refuses to create a live-docs (.liv) file, it indexes one document, commits, buffers a delete by term and a delete by a PhraseQuery on a field indexed without positions, and expects commit() to throw the IllegalStateException of that query. Both failures fall into the one commit() call: the query fails when the buffered deletes are resolved, and the clean-up after it cannot write the segment's live docs. On main and branch_11x commit() throws only the IOException of the clean-up, so the test fails with 'Unexpected exception type, expected IllegalStateException but got java.io.IOException: cannot create _0_1.liv'. It uses no randomness.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).

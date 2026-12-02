@@ -13,7 +13,7 @@ You enable IndexWriter's InfoStream, and the logging call throws once (an except
 ## Expected vs actual
 
 - Expected: The committed index holds the 1 live document, once.
-- Actual: Assertions off: 2 live documents (`expected:<1> but was:<2>`, id:1 twice); assertions on: `AssertionError` at `IndexWriter._mergeInit(IndexWriter.java:5275)`.
+- Actual: Assertions off: 2 live documents (`expected:<1> but was:<2>`, id:1 twice); assertions on: `AssertionError` at `assert merge.registerDone` in `IndexWriter._mergeInit` (`IndexWriter.java:5275` on main `5adff78bb168`; the line is `:5345` on main `a20960887bdb`).
 
 ## Files
 
@@ -22,7 +22,7 @@ You enable IndexWriter's InfoStream, and the logging call throws once (an except
 
 ## Run it
 
-- Tested on Lucene main 9e9140c43b08 (a commit of 2026-11-27): still reproduces.
+- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
 - Tested on Lucene main a9779ef3c193 (a commit of 2026-10-26): reproduced.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).
 - Seeds: a rerun with the same seed replays the same random choices. Assertions off (-da -dsa -Dtests.asserts=false) is the production-like setting.

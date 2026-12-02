@@ -4,7 +4,7 @@ Finding LFV-358 · Area: facet / DrillSideways (sequential DrillSidewaysScorer, 
 
 Finding page: [https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-358.html](https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-358.html)
 
-AI-assisted finding, confirmed by automated checks. Upstream status: Fix in progress, by Eugene Rizhkov (reugn; open PR #16981) on 2026-11-04 (https://github.com/apache/lucene/pull/16981). Open PR #16981 (reugn, opened 2026-11-04, one commit of 2026-11-04, no milestone, no review as of 2026-11-14; javanna asked gsmiller and mikemccand to review it on 2026-11-06) fixes the precedence bug as a side part of DrillSideways timeout and intra-segment concurrency support; its description says that its new tests found it. On a build of the pull request at that commit our minimal repro passes with and without assertions; it fails on main 781025d6fe32. It also passes on the PR merged onto 781025d6fe32; the merge is clean. The PR does not cite this list. This finding was listed publicly on 2026-10-27, before the PR was opened. State read on 2026-11-21: the PR is open and has no review; the project's bot set the label Stale on it that day, and the project's workflow file .github/workflows/mark-stale-PRs.yml sets that label after 14 days without activity and closes nothing ('days-before-close: -1'). This site files nothing upstream.
+AI-assisted finding, confirmed by automated checks. Upstream status: Fix in progress, by Eugene Rizhkov (reugn; PR #16981, open when read on 2026-12-02) on 2026-11-04 (https://github.com/apache/lucene/pull/16981). PR #16981 (reugn, opened 2026-11-04, one commit of 2026-11-04; javanna asked gsmiller and mikemccand to review it on 2026-11-06) fixes the precedence bug as a side part of DrillSideways timeout and intra-segment concurrency support; its description says that its new tests found it. Our minimal repro fails on main 781025d6fe32, with and without assertions (run of 2026-11-14). The pull request's description and its commit message, read on 2026-12-01, do not name this list. State read on 2026-12-02: the pull request is open; gsmiller submitted a review of it on 2026-11-30. This site files nothing upstream.
 
 ## What it shows
 
@@ -22,7 +22,7 @@ Expected: drill-down hits [0] (only doc 0 has a:1 and the phrase "x y"). Actual:
 
 ## Run it
 
-- Tested on Lucene main 9e9140c43b08 (a commit of 2026-11-27): still reproduces.
+- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
 - Tested on Lucene main 645d4fe14a20 (a commit of 2026-10-28): reproduced.
 - Recorded outcome of run 1 on Lucene main 645d4fe14a20: 1 test(s) run, 1 failed.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).

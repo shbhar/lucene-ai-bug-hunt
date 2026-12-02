@@ -25,7 +25,7 @@ You build two function-query value sources over the same vector field and the sa
 
 - Tested on Lucene main e1faeba08bde (a commit of 2026-11-02): reproduced.
 - Upstream fixed this finding on main on 2026-11-23: #16974 was merged as c456c8f5c3ad (see Fixed upstream above). On a build of that commit the test passes; on a build of main 3cee9ed259e9, the commit before it, the test fails (runs of 2026-11-23). To see the finding, run the commands on a build that has it. As printed (V=12.0.0-SNAPSHOT) they fit the tested commit above: run as printed on a build of main e1faeba08bde on 2026-11-23, the test fails. The fix was not on branch_11x on 2026-11-23: on builds of branch_11x 8e4ee3d41386 and 784a2d5d03d4 the test fails (set V=11.0.0-SNAPSHOT). Without a build: put lucene-core-10.6.0.jar, lucene-codecs-10.6.0.jar, lucene-test-framework-10.6.0.jar and lucene-queries-10.6.0.jar (Maven Central, org.apache.lucene) in place of the four $LUCENE jars and set V=10.6.0; the 10.6.0 release fails the test. Each of these runs gave the same result with and without assertions.
-- This finding was re-run on Lucene main 9e9140c43b08 on 2026-11-27: it no longer reproduces there.
+- This finding was re-run on Lucene main a20960887bdb on 2026-11-30: it no longer reproduces there.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).
 - Seeds: a rerun with the same seed replays the same random choices. Assertions off (-da -dsa -Dtests.asserts=false) is the production-like setting.
 

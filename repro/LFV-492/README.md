@@ -21,7 +21,7 @@ You read an index through NIOFSDirectory (or any BufferedIndexInput), one read f
 
 ## Run it
 
-- Tested on Lucene main 9e9140c43b08 (a commit of 2026-11-27): still reproduces.
+- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
 - Tested on Lucene main ea57360912ed (a commit of 2026-10-24): reproduced.
 - Recorded outcome of run 2 on Lucene main e1faeba08bde: 2 test(s) run, 2 failed (testRetriedDocumentIsTheRightDocument, testRetriedSmallDocuments).
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown); a main() class that exits non-zero, with an exception or AssertionError, is the finding reproducing.

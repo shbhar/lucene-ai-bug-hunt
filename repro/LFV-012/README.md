@@ -4,7 +4,7 @@ Finding LFV-012 · Area: index / IndexWriter NRT · Priority: low · Impact: sil
 
 Finding page: [https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-012.html](https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-012.html)
 
-AI-assisted finding, confirmed by automated checks. Upstream status: Fix in progress, by diwu-sf (author of open PR #16923; not a Lucene committer) on 2026-11-10 (https://github.com/apache/lucene/pull/16923). Open PR #16923 (diwu-sf, opened 2026-10-27; head fc6dd6e306ea of 2026-11-10; no milestone; as of 2026-11-14 no committer review, and the one approving review, of 2026-11-06, is six commits older) fixes the isCurrent() symptom and names this finding in its description. Once the writer is closed, StandardDirectoryReader#isCurrent also requires an NRT reader to be on the latest commit generation; the new TestRollback#testNRTReaderOfRolledBackWriterAfterNextWriterCommits fails without the PR's source changes. On a build of the head our minimal repro and the rollback and close-without-commit tests pass, with and without assertions; they fail on main 781025d6fe32. Novelty stays new: the PR names this finding, so it follows this list and is not an earlier report. This site files nothing upstream.
+AI-assisted finding, confirmed by automated checks. Upstream status: Fix in progress, by diwu-sf (author of PR #16923, open when read on 2026-12-02; not a Lucene committer) on 2026-11-10 (https://github.com/apache/lucene/pull/16923). PR #16923 (diwu-sf, opened 2026-10-27) fixes the isCurrent() symptom and names this finding in its description. With its change, once the writer is closed, StandardDirectoryReader#isCurrent also requires an NRT reader to be on the latest commit generation. Our minimal repro and the rollback and close-without-commit tests fail on main 781025d6fe32, with and without assertions (runs of 2026-11-14). State read on 2026-12-02: the pull request is open; mikemccand submitted review comments on it on 2026-11-30. This site files nothing upstream.
 
 ## What it shows
 
@@ -22,7 +22,7 @@ Expected `isCurrent()` to be false (reader maxDoc 4, latest commit maxDoc 3); ac
 
 ## Run it
 
-- Tested on Lucene main 9e9140c43b08 (a commit of 2026-11-27): still reproduces.
+- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
 - Tested on Lucene main 645d4fe14a20 (a commit of 2026-10-28): reproduced.
 - Recorded outcome of run 1 on Lucene main 645d4fe14a20: 1 test(s) run, 1 failed.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).

@@ -21,7 +21,7 @@ You build a vector index with HNSW maxConn 16 (the default), later open a writer
 
 - Tested on Lucene 10.6.0 (4ae946e5a9b9) (a commit of 2026-10-26): reproduced (6 of the 7 tests fail, with and without assertions; the seventh keeps maxConn unchanged and passes).
 - Passes on Lucene main 1cfa86310f76 (2026-11-17) and on branch_11x 89e68e0f3a50 (2026-11-17): all 7 tests pass on both, with and without assertions. Main 1cfa86310f76 and branch_11x 89e68e0f3a50 do not have the defect, so these runs are controls. On branch_11x 4e8fd3dc3bc4 all 7 tests pass as well, with and without assertions (run on 2026-11-26).
-- This finding was re-run on Lucene main 9e9140c43b08 on 2026-11-27: the test passed, as recorded before (a control run); in the commands below, V=12.0.0-SNAPSHOT on a build of main 9e9140c43b08.
+- This finding was re-run on Lucene main a20960887bdb on 2026-11-30: the test passed, as recorded before (a control run); in the commands below, V=12.0.0-SNAPSHOT on a build of main a20960887bdb.
 - How to read the outcome: on 10.5.1, 10.5.2 and 10.6.0 a failing test is the finding reproducing (the failure message states expected against actual). On 10.4.0 and 10.5.0 five of the seven tests, the control among them, fail with 'merge did not reuse a graph': that is the test's own probe, not the finding.
 - Seeds: a rerun with the same seed replays the same random choices. Assertions off (-da -dsa -Dtests.asserts=false) is the production-like setting.
 

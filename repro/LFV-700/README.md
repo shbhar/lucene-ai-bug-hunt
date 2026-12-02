@@ -4,7 +4,7 @@ Finding LFV-700 · Area: suggest / analyzing: BlendedInfixSuggester result colle
 
 Finding page: [https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-700.html](https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-700.html)
 
-AI-assisted finding, confirmed by automated checks. Upstream status: Fix in progress, by Simranjeet Singh (sjs004; open PR #16993, which cites this list) on 2026-11-06 (https://github.com/apache/lucene/pull/16993). PR #16993 (sjs004, opened 2026-11-06; open when read on 2026-11-26, two commits of 2026-11-06) references this bug. It makes BlendedInfixSuggester's bounded add evict the lowest entry only after a new suggestion was actually added, so a rejected duplicate no longer drops a distinct suggestion. The owner (shbhar) approved it on 2026-11-10; its CI was green (13 of 13 runs) when read on 2026-11-26. On a build of it (run 2026-11-14; its commits were the same when read on 2026-11-26) our minimal repro and the six other test classes of this row (28 tests, 17 of them failing on main 781025d6fe32) pass with and without assertions. The PR's new test fails when only its main-source change is reverted. The suggest module's tests pass on that build and after a merge onto main 781025d6fe32, which is clean. Nothing is left open for this row. Novelty stays new: the PR cites this list. This site files nothing upstream.
+AI-assisted finding, confirmed by automated checks. Upstream status: Fix in progress, by Simranjeet Singh (sjs004; PR #16993, open when read on 2026-11-30, which cites this list) on 2026-11-06 (https://github.com/apache/lucene/pull/16993). PR #16993 (sjs004, opened 2026-11-06; open when read on 2026-11-30, two commits of 2026-11-06) references this bug. It makes BlendedInfixSuggester's bounded add evict the lowest entry only after a new suggestion was actually added, so a rejected duplicate no longer drops a distinct suggestion. The owner (shbhar) approved it on 2026-11-10; its CI was green (13 of 13 runs) when read on 2026-11-26. Novelty stays new: the PR cites this list. This site files nothing upstream.
 
 ## What it shows
 
@@ -22,7 +22,7 @@ For {the lake:1000, lake:950, lake:950, my lake:920}, `lookup("lake", false, 2)`
 
 ## Run it
 
-- Tested on Lucene main 9e9140c43b08 (a commit of 2026-11-27): still reproduces.
+- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
 - Tested on Lucene main 645d4fe14a20 (a commit of 2026-10-28): reproduced.
 - Recorded outcome of run 1 on Lucene main 645d4fe14a20: 1 test(s) run, 1 failed.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).

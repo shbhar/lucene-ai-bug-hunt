@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SimpleNaiveBayesDocumentClassifier does not close the analyzer&#x27;s TokenStream when analysis of the document throws, so after one failed assignClass or getClasses call a later call with the same Analyzer on the same thread can throw IllegalStateException &#x27;TokenStream contract violation: close() call missing&#x27; for a healthy document (the class is marked experimental) (LFV-1593)</title><style>
+:root{--fg:#1d2329;--dim:#5a6570;--line:#d8dee4;--bg:#fff;--soft:#f5f7f9;--link:#0b5cad}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 18px 64px}a{color:var(--link)}
+h1{font-size:1.55rem;line-height:1.25;margin:.4em 0 .3em}h2{font-size:1.2rem;margin:1.6em 0 .5em}
+.dim{color:var(--dim)}.small{font-size:.9rem}.facts{display:flex;flex-wrap:wrap;gap:6px 16px;margin:.4em 0 1em}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:12px;overflow:auto;font-size:.85rem}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{border-bottom:1px solid var(--line);
+padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:var(--soft)}
+h1,h2,p,li,dd{overflow-wrap:break-word}
+.facts>span{min-width:0;overflow-wrap:anywhere}
+th,td.nw{white-space:nowrap;overflow-wrap:normal}
+.scroll{overflow-x:auto}
+.narrow-only{display:none}
+@media (max-width:640px){main{padding:18px 12px 48px}.wide-only{display:none}
+.narrow-only{display:block;font-size:.85rem;color:var(--dim)}}
+nav.crumbs{font-size:.9rem;margin-bottom:8px}
+</style></head><body><main><nav class="crumbs"><a href="../../index.html">AI-assisted bug hunt in Apache Lucene</a> › <a href="../index.html">Repro tests</a> › LFV-1593</nav><h1>SimpleNaiveBayesDocumentClassifier does not close the analyzer&#x27;s TokenStream when analysis of the document throws, so after one failed assignClass or getClasses call a later call with the same Analyzer on the same thread can throw IllegalStateException &#x27;TokenStream contract violation: close() call missing&#x27; for a healthy document (the class is marked experimental)</h1>
+<p class="facts small"><span>Finding LFV-1593</span><span>Area: classification / document classifiers (SimpleNaiveBayesDocumentClassifier.getTokenArray, reached through assignClass and both getClasses overloads); the later exception is thrown in core analysis (Tokenizer.setReader on the Analyzer&#x27;s reused components)</span><span>Priority: low</span><span>Impact: crash</span><span>Novelty: new</span></p>
+<p><a href="../../bugs/LFV-1593.html">Finding page for LFV-1593</a></p>
+<p class="note small">AI-assisted finding, confirmed by automated checks, not yet triaged by a human Lucene committer. This site files nothing upstream.</p>
+<h2>What it shows</h2>
+<p>You classify documents with SimpleNaiveBayesDocumentClassifier, and one call (assignClass or getClasses) throws because analysis of that document fails, for example a text field whose Reader hits an I/O error while it is read. You expect the next document to be classified as usual, since one document was bad and nothing else. Instead the classifier has left the analyzer&#x27;s token stream open (it closes the stream when analysis succeeds and not when it throws), so the next call with the same Analyzer on the same thread can throw IllegalStateException &#x27;TokenStream contract violation: close() call missing&#x27; for a healthy document; in the runs (StandardAnalyzer with its default reuse strategy) the three later calls on that thread threw, while another thread and a new Analyzer still classified.</p>
+<h2>Expected vs actual</h2>
+<ul><li><b>Expected:</b> The second <code>assignClass</code> call returns a class for the healthy document <code>red apple</code> (the test asserts a result that is not null).</li><li><b>Actual:</b> The second <code>assignClass</code> call throws <code>java.lang.IllegalStateException: TokenStream contract violation: close() call missing</code> at the test&#x27;s line 53, with assertions on and off.</li></ul>
+<h2>Files</h2><ul>
+<li><a href="src/TestSimpleNaiveBayesDocumentClassifierAfterFailedAnalysis.java"><code>src/TestSimpleNaiveBayesDocumentClassifierAfterFailedAnalysis.java</code></a> <span class="dim">(JUnit test)</span></li>
+</ul><h2>Run it</h2><ul>
+<li>Tested on Lucene main a20960887bdb (a commit of 2026-11-30): reproduced, with assertions on and off.</li>
+<li>Tested on Lucene main 7222b403987a (a commit of 2026-12-01): reproduced, with assertions on and off.</li>
+<li>Tested on Lucene branch_11x cef0e22733b2 (a commit of 2026-12-01): reproduced, with assertions on and off (11.0.0-SNAPSHOT).</li>
+<li>Tested on Lucene 10.6.0 (4ae946e5a9b9) (a commit of 2026-10-26): reproduced, with assertions on and off, on the 10.6.0 release jars, which are built from this commit (the tag releases/lucene/10.6.0).</li>
+<li>Not new in 11.0: the test fails the same way with the 10.6.0 release jars, on a build of branch_11x (cef0e22733b2) and on Lucene main (a20960887bdb and 7222b403987a), with and without assertions (runs of 2026-12-01; main a20960887bdb also on 2026-11-30). What the test does: it indexes one example (text &#x27;red apple&#x27;, class &#x27;food&#x27;), builds a SimpleNaiveBayesDocumentClassifier over that index with a StandardAnalyzer for the field text, and calls assignClass for a document whose text field is a Reader that throws IOException(&#x27;read failed&#x27;) from read(); that call throws the IOException, which the test expects. It then calls assignClass for a healthy document, &#x27;red apple&#x27;, on the same thread and expects a class; the call throws java.lang.IllegalStateException: TokenStream contract violation: close() call missing, at the test&#x27;s line 53. The test is plain JUnit 4 in the default package and has no random input: it uses no class of Lucene&#x27;s test framework, so it does not need the test-framework, codecs and runner jars or the seed of the block below; the block ran as printed all the same. A branch_11x checkout builds 11.0.0-SNAPSHOT jars, so set V=11.0.0-SNAPSHOT there; for the release, set V=10.6.0 and put the seven 10.6.0 jars from Maven Central (org.apache.lucene: lucene-core, lucene-codecs, lucene-test-framework, lucene-analysis-common, lucene-classification, lucene-grouping, lucene-queries) at the paths that the block names. For the Gradle alternative at the end of this page the module is lucene/classification: with the test copied to lucene/classification/src/test/ it reported 1 test, 1 failure on main a20960887bdb with -Ptests.asserts=true and with -Ptests.asserts=false (2026-12-01).</li>
+<li>How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).</li>
+<li>Seeds: a rerun with the same seed replays the same random choices. Assertions off (-da -dsa -Dtests.asserts=false) is the production-like setting.</li>
+</ul><pre><code># Lucene checkout at the tested commit, built with: ./gradlew --no-daemon assemble   (JDK 25)
+LUCENE=/path/to/lucene; V=12.0.0-SNAPSHOT
+CP=$LUCENE/lucene/core/build/libs/lucene-core-$V.jar
+CP=$CP:$LUCENE/lucene/codecs/build/libs/lucene-codecs-$V.jar
+CP=$CP:$LUCENE/lucene/test-framework/build/libs/lucene-test-framework-$V.jar
+CP=$CP:$LUCENE/lucene/analysis/common/build/libs/lucene-analysis-common-$V.jar
+CP=$CP:$LUCENE/lucene/classification/build/libs/lucene-classification-$V.jar
+CP=$CP:$LUCENE/lucene/grouping/build/libs/lucene-grouping-$V.jar
+CP=$CP:$LUCENE/lucene/queries/build/libs/lucene-queries-$V.jar
+CP=$CP:randomizedtesting-runner-2.9.2.jar:junit-4.13.2.jar:hamcrest-3.0.jar   # test-framework dependencies (Maven Central)
+CP=$CP:junit-platform-console-standalone-6.1.3.jar   # JUnit Platform console launcher (Maven Central)
+
+javac -d classes -cp &quot;$CP&quot; $(find src -name &#x27;*.java&#x27;)
+
+# run 1: assertions on, seed 5EED0978
+java -ea -esa -Xmx1g --add-modules jdk.incubator.vector --enable-native-access=ALL-UNNAMED -XX:ActiveProcessorCount=4 -Dtests.seed=5EED0978 \
+     -cp &quot;classes:$CP&quot; org.junit.platform.console.ConsoleLauncher \
+     execute --select-class TestSimpleNaiveBayesDocumentClassifierAfterFailedAnalysis</code></pre>
+<p class="small dim">Gradle alternative: copy the test into the matching module's <code>src/test/</code> tree of the checkout and run <code>./gradlew -p lucene/&lt;module&gt; test --tests &lt;class&gt; -Ptests.seed=&lt;seed&gt;</code> (add <code>-Ptests.asserts=true</code> for a run with assertions and <code>-Ptests.asserts=false</code> for one without: on main and on branch_11x the build takes the default from the seed).</p>
+<h2>Files shown on the finding page</h2><ul><li><a href="TestSimpleNaiveBayesDocumentClassifierAfterFailedAnalysis.java"><code>TestSimpleNaiveBayesDocumentClassifierAfterFailedAnalysis.java</code></a></li></ul>
+<h2>Feedback</h2><p>Open an issue in <a href="https://github.com/shbhar/lucene-ai-bug-hunt/issues">lucene-ai-bug-hunt</a>. Please do not open issues or pull requests in apache/lucene about this finding unless a Lucene committer agrees it should be filed.</p><p class="small dim" style="margin-top:3em">Snapshot of 2026-12-02. AI-assisted; not yet triaged by a human Lucene committer. Feedback: <a href="https://github.com/shbhar/lucene-ai-bug-hunt/issues">open an issue in lucene-ai-bug-hunt</a>.</p></main></body></html>

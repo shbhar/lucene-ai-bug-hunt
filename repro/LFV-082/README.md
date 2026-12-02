@@ -8,7 +8,7 @@ AI-assisted finding, confirmed by automated checks, not yet triaged by a human L
 
 ## What it shows
 
-You parse a point query whose literal lies outside the field's int range, such as i:[2147483648 TO *], i&gt;=2147483648 or i:2147483648, with the flexible StandardQueryParser and an Integer PointsConfig. You expect no match, because no int value reaches that bound. Instead PointRangeQueryNodeProcessor and PointQueryNodeProcessor narrow the parsed number with Number.intValue(), which wraps it, so the range queries match all 5 documents of the repro and i:2147483648 matches the Integer.MIN_VALUE document.
+You parse a point query whose literal lies outside the field's int range, such as i:[2147483648 TO *], i&gt;=2147483648 or i:2147483648, with the flexible StandardQueryParser and an Integer PointsConfig. You expect no match, because no int value reaches that bound. Instead PointRangeQueryNodeProcessor and PointQueryNodeProcessor narrow the parsed number with Number.intValue(), which wraps it, so in a five-document probe (i = Integer.MIN_VALUE, -5, 0, 5 and Integer.MAX_VALUE) the range queries match all five documents and i:2147483648 matches the Integer.MIN_VALUE document; the one-document test of this finding gets 1 hit instead of 0.
 
 The test shows that the flexible StandardQueryParser with an Integer PointsConfig narrows the out-of-range literal in i:[2147483648 TO *] with intValue(), so it parses to i:[-2147483648 TO 2147483647].
 
@@ -22,7 +22,7 @@ Expected: 0 hits on a one-document index (i = 0), since no int is &gt;= 2^31. Ac
 
 ## Run it
 
-- Tested on Lucene main 9e9140c43b08 (a commit of 2026-11-27): still reproduces.
+- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
 - Tested on Lucene main 645d4fe14a20 (a commit of 2026-10-28): reproduced.
 - Recorded outcome of run 1 on Lucene main 645d4fe14a20: 1 test(s) run, 1 failed.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).

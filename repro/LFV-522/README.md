@@ -4,7 +4,7 @@ Finding LFV-522 · Area: suggest / document (NRT) suggester (ContextSuggestField
 
 Finding page: [https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-522.html](https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-522.html)
 
-AI-assisted finding, confirmed by automated checks. Upstream status: Fix in progress, by soma0212 (open PR #17068) on 2026-11-24 (https://github.com/apache/lucene/pull/17068). Open PR #17068 (soma0212, opened 2026-11-24: 'reject completion-reserved chars in suggester context values'; base main; open when read on 2026-11-26) changes ContextSuggestField.java, ContextQuery.java and SuggestField.java and the test classes TestContextSuggestField and TestContextQuery: the reserved-character check for a context, at indexing and in ContextQuery.addContext. Our repro fails, with and without assertions, on main 77d56fefb355 (run on 2026-11-25), on branch_11x 4e8fd3dc3bc4 (run on 2026-11-26) and on the 10.6.0 release jars (run on 2026-11-14). The pull request does not cite this list (its description and its commit message as read on 2026-11-26). This site files nothing upstream.
+AI-assisted finding, confirmed by automated checks. Upstream status: Fix in progress, by soma0212 (PR #17068, open when read on 2026-12-02) on 2026-11-24 (https://github.com/apache/lucene/pull/17068). PR #17068 (soma0212, opened 2026-11-24: 'reject completion-reserved chars in suggester context values'; base main; open when read on 2026-12-02) changes ContextSuggestField.java, ContextQuery.java and SuggestField.java and the test classes TestContextSuggestField and TestContextQuery: the reserved-character check for a context, at indexing and in ContextQuery.addContext. Our repro fails, with and without assertions, on main 77d56fefb355 (run on 2026-11-25), on branch_11x 4e8fd3dc3bc4 (run on 2026-11-26) and on the 10.6.0 release jars (run on 2026-11-14). The pull request does not cite this list (its description and its commit message as read on 2026-11-26). This site files nothing upstream.
 
 ## What it shows
 
@@ -22,7 +22,7 @@ Expected `addDocument` to reject the reserved character (the constructor's @thro
 
 ## Run it
 
-- Tested on Lucene main 9e9140c43b08 (a commit of 2026-11-27): still reproduces.
+- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
 - Tested on Lucene main 645d4fe14a20 (a commit of 2026-10-28): reproduced.
 - Recorded outcome of run 1 on Lucene main 645d4fe14a20: 1 test(s) run, 1 failed.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).
