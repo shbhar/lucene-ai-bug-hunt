@@ -19,7 +19,7 @@ You store the text 40 x U+1F600 (an emoji, two UTF-16 chars each) + ' foo' in a 
 
 ## Run it
 
-- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
+- Tested on Lucene main 141dd7d501be (a commit of 2026-12-03): still reproduces.
 - Tested on Lucene main 5adff78bb168 (a commit of 2026-11-02): reproduced.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).
 - Seeds: a rerun with the same seed replays the same random choices. Assertions off (-da -dsa -Dtests.asserts=false) is the production-like setting.

@@ -19,7 +19,7 @@ You call Polygon.fromGeoJSON on a GeoJSON Feature whose geometry is a well-forme
 
 ## Run it
 
-- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
+- Tested on Lucene main 141dd7d501be (a commit of 2026-12-03): still reproduces.
 - Tested on Lucene branch_11x b98f116b3179 (a commit of 2026-11-18): reproduced.
 - A branch_11x checkout builds 11.0.0-SNAPSHOT jars, so set V=11.0.0-SNAPSHOT there.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).

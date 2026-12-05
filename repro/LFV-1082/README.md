@@ -21,7 +21,7 @@ You enable IndexWriter's InfoStream, add a document and commit, and the logging 
 
 ## Run it
 
-- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
+- Tested on Lucene main 141dd7d501be (a commit of 2026-12-03): still reproduces.
 - Tested on Lucene main e1faeba08bde (a commit of 2026-11-02): reproduced.
 - Recorded outcome of run 1 on Lucene main e1faeba08bde: 1 test(s) run, 1 failed (testCommitAfterFailedPublishKeepsDocument).
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).

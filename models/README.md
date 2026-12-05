@@ -153,7 +153,6 @@ The small text models (TLA+, Alloy, SMT-LIB, Dafny) and Python scripts (SMT quer
 | [sloppymath-and-geo-distance-documented-error-bounds](sloppymath-and-geo-distance-documented-error-bounds/) | Python | LFV-771 |
 | [slow-codec-reader-vector-metadata-answered-past-wrappers](slow-codec-reader-vector-metadata-answered-past-wrappers/) | Alloy | LFV-911 |
 | [smartcn-hhmm-segmentation-reference](smartcn-hhmm-segmentation-reference/) | Python | LFV-709 |
-| [snapshot-deletion-policies-commit-retention-model-based](snapshot-deletion-policies-commit-retention-model-based/) | TLA+/TLC | LFV-890 |
 | [sort-leafstart-hitsthreshold-before-setscorer-points-intersect-16857](sort-leafstart-hitsthreshold-before-setscorer-points-intersect-16857/) | TLA+/TLC | LFV-1057 |
 | [sortednumeric-double-float-sortable-vs-raw-decoding-facet-and-join](sortednumeric-double-float-sortable-vs-raw-decoding-facet-and-join/) | Python | LFV-1111 |
 | [sortednumeric-dv-update](sortednumeric-dv-update/) | Alloy | LFV-134 |

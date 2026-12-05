@@ -21,7 +21,7 @@ Several indexing threads allocate new segment names while the writer checkpoints
 
 ## Run it
 
-- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
+- Tested on Lucene main 141dd7d501be (a commit of 2026-12-03): still reproduces.
 - Tested on Lucene main b83101cdd2 (a commit of 2026-10-23): reproduced.
 - Recorded outcome of run 1 on Lucene main a9779ef3c193: 2 test(s) run, 2 failed (testAddIndexesRaceLowersVersionAndHidesChanges, testDwptCreationRaceLosesIncrements).
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).

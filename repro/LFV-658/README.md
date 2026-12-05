@@ -16,7 +16,7 @@ The test shows that adding the plain noun `학교` to a nori user dictionary cha
 
 ## Expected vs actual
 
-Expected `[학교]`, the terms without the user entry; actual: `[학교, 가]` (`expected:<[학교]> but was:<[학교, 가]>`), with `-ea` and `-da`.
+Expected `[학교]`, the terms without the user entry. Actual on a build that has the defect (run on main 645d4fe14a20 and b2ee33a102f1 and on the 10.6.0 release jars): `[학교, 가]` (`expected:<[학교]> but was:<[학교, 가]>`), with `-ea` and `-da`. On builds with upstream's fix (run on main cebd99d6c945 and on branch_11x 9ac6abeadeef) the test passes, with `-ea` and `-da`. Each of these runs was made on 2026-12-01.
 
 ## Files
 
@@ -30,7 +30,7 @@ Expected `[학교]`, the terms without the user entry; actual: `[학교, 가]` (
 - Tested on Lucene branch_11x 9ac6abeadeef (a commit of 2026-11-30): the test passes, with assertions on and off (run on 2026-12-01; V as printed): the cherry-pick of the fix to branch_11x.
 - Recorded outcome of run 1 on Lucene main 645d4fe14a20: 1 test(s) run, 1 failed.
 - Upstream fixed this finding: #17070 was merged into main on 2026-11-30 as cebd99d6c945 and cherry-picked to branch_11x the same day as 9ac6abeadeef (see Fixed upstream above). On builds with the fix the test passes: on builds of main cebd99d6c945 (set V=12.0.0-SNAPSHOT) and of branch_11x 9ac6abeadeef (V as printed) the class reports 1 test found and 1 successful. To see the finding, run the commands on a build without the fix: on a build of main b2ee33a102f1 (V=12.0.0-SNAPSHOT), a commit from before the fix, the class reports 1 test found and 1 failed, with 'expected:&lt;[학교]&gt; but was:&lt;[학교, 가]&gt;'. Without a build: put lucene-core-10.6.0.jar, lucene-codecs-10.6.0.jar, lucene-test-framework-10.6.0.jar, lucene-analysis-common-10.6.0.jar and lucene-analysis-nori-10.6.0.jar (Maven Central, org.apache.lucene) in place of the five $LUCENE jars and set V=10.6.0; the 10.6.0 release fails the test with the same message. Each of these runs, made on 2026-12-01, gave the same result with and without assertions. Not new in 11.0: the releases from 10.0.0 to 10.6.0 have the finding (the Affected text of the finding names the runs).
-- This finding was re-run on Lucene main a20960887bdb on 2026-11-30: it no longer reproduces there; in the commands below, V=12.0.0-SNAPSHOT on a build of main a20960887bdb.
+- This finding was re-run on Lucene main 141dd7d501be on 2026-12-03: it no longer reproduces there; in the commands below, V=12.0.0-SNAPSHOT on a build of main 141dd7d501be.
 - How to read the outcome: a failing test is the finding reproducing: the test ends with java.lang.AssertionError: expected:&lt;[학교]&gt; but was:&lt;[학교, 가]&gt;; on the builds with upstream's fix that the note names, the test passes.
 - Seeds: a rerun with the same seed replays the same random choices. Assertions off (-da -dsa -Dtests.asserts=false) is the production-like setting.
 

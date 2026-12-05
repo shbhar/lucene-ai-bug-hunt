@@ -8,12 +8,12 @@ AI-assisted finding, confirmed by automated checks, not yet triaged by a human L
 
 ## What it shows
 
-The LeafCollector class javadoc explains that collect() receives segment-relative doc IDs and shows 'a simple example showing how to collect docIDs into a BitSet' with an anonymous Collector and LeafCollector. Copied into code on any current release it does not compile: the anonymous Collector does not implement the abstract scoreMode() (needsScores() from 5.1.0 to 7.x), and the anonymous LeafCollector does not implement setScorer(Scorable), because the example's setScorer(Scorer) has only been an overload since 8.0.0. With scoreMode() returning ScoreMode.COMPLETE_NO_SCORES and a Scorable parameter the example compiles and collects exactly the expected global doc IDs, so only the javadoc is wrong. On main, #16805 (e0a3a951e7e, merged on 2026-11-09, not on branch_11x) removed IndexSearcher.search(Query, Collector), which the example calls: since then javac reports a third error there, and the corrected example compiles on main only without that call (run on main 781025d6fe32).
+The LeafCollector class javadoc explains that collect() receives segment-relative doc IDs and shows 'a simple example showing how to collect docIDs into a BitSet' with an anonymous Collector and LeafCollector. Copied into code on any current release it does not compile: the anonymous Collector does not implement the abstract scoreMode() (needsScores() from 5.1.0 to 7.x), and the anonymous LeafCollector does not implement setScorer(Scorable), because the example's setScorer(Scorer) has only been an overload since 8.0.0. With scoreMode() returning ScoreMode.COMPLETE_NO_SCORES and a Scorable parameter the example compiles and collects exactly the expected global doc IDs, so only the javadoc is wrong. On main, #16805 (e0a3a951e7e, merged on 2026-11-09) removed IndexSearcher.search(Query, Collector), which the example calls: since then javac reports a third error there, and on main the corrected example compiles only without that call (run on main 781025d6fe32). #17113 (merged into branch_11x on 2026-12-03 as b755612745be) removed the method from branch_11x too: on a build of branch_11x 94566db3c915 javac reports the same third error, and the corrected example compiles only without that call (run on 2026-12-04).
 
 ## Expected vs actual
 
-- Expected: The example compiles, as it did on 5.0.0 and as the corrected example does on 10.6.0 and on branch_11x. On main since #16805 (merged on 2026-11-09) the corrected example compiles only without its `search(Query, Collector)` call.
-- Actual: javac reports 2 errors: `<anonymous Example$1>` does not override abstract method `scoreMode()` in `Collector`, and `<anonymous Example$1$1>` does not override abstract method `setScorer(Scorable)` in `LeafCollector`. On main since #16805 (run on `781025d6fe32`) there is a third error, for the `search(Query, Collector)` call: no suitable method found. The same with assertions off.
+- Expected: The example compiles, as it did on 5.0.0 and as the corrected example does on 10.6.0 and on branch_11x `daa54f2e0cd3` (run on 2026-11-15). On main since #16805 (merged on 2026-11-09) and on branch_11x since #17113 (merged on 2026-12-03 as `b755612745be`) the corrected example compiles only without its `search(Query, Collector)` call.
+- Actual: javac reports 2 errors: `<anonymous Example$1>` does not override abstract method `scoreMode()` in `Collector`, and `<anonymous Example$1$1>` does not override abstract method `setScorer(Scorable)` in `LeafCollector`. On main since #16805 (run on `781025d6fe32`) and on branch_11x since #17113 (merged on 2026-12-03 as `b755612745be`; run on `94566db3c915` on 2026-12-04) there is a third error, for the `search(Query, Collector)` call: no suitable method found. The same with assertions off.
 
 ## Files
 
@@ -21,7 +21,7 @@ The LeafCollector class javadoc explains that collect() receives segment-relativ
 
 ## Run it
 
-- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
+- Tested on Lucene main 141dd7d501be (a commit of 2026-12-03): still reproduces.
 - Tested on Lucene main 645d4fe14a20 (a commit of 2026-10-28): reproduced.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).
 - Seeds: a rerun with the same seed replays the same random choices. Assertions off (-da -dsa -Dtests.asserts=false) is the production-like setting.

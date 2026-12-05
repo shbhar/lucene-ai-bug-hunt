@@ -24,7 +24,7 @@ You sort an IndexWriter by a long field k and call addIndexes(CodecReader...) wi
 ## Run it
 
 - Tested on Lucene main 5adff78bb168 (a commit of 2026-11-02): reproduced.
-- This finding was re-run on Lucene main a20960887bdb on 2026-11-30: it no longer reproduces there.
+- This finding was re-run on Lucene main 141dd7d501be on 2026-12-03: it no longer reproduces there.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).
 - Seeds: a rerun with the same seed replays the same random choices. Assertions off (-da -dsa -Dtests.asserts=false) is the production-like setting.
 

@@ -4,7 +4,7 @@ Finding LFV-284 · Area: queryparser / classic QueryParser and MultiFieldQueryPa
 
 Finding page: [https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-284.html](https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-284.html)
 
-AI-assisted finding, confirmed by automated checks. Upstream status: Fix in progress, by sakshichitnis27 (open PR #16987, which says it fixes #16950) on 2026-11-05 (https://github.com/apache/lucene/pull/16987). Open PR #16987 (sakshichitnis27, opened 2026-11-05, head b502dcce8be1, 'Fixes #16950', no milestone; no comment or review as of 2026-11-14) adds the clauses of a run of plain words one by one again (a new QueryParserBase#addMultiTermRunClauses that MultiTerm in QueryParser.jj calls) when they all carry the default operator's occur and cover the same fields, and restores the test expectations #16446 changed. On a build of that head our minimal repro passes; it fails on main 781025d6fe32, with and without assertions. The PR names one case it leaves grouped: MultiFieldQueryParser with per-field analyzers that drop different words. Its CHANGES entry is under 11.0.0. Novelty stays new: #16950 is the hunt's own issue and links this list. This site files nothing upstream.
+AI-assisted finding, confirmed by automated checks. Upstream status: Fix in progress, by sakshichitnis27 (open PR #16987, which says it fixes #16950) on 2026-11-05 (https://github.com/apache/lucene/pull/16987). Open PR #16987 (sakshichitnis27, opened 2026-11-05, 'Fixes #16950'; open when read on 2026-12-04) adds the clauses of a run of plain words one by one again (a new QueryParserBase#addMultiTermRunClauses that MultiTerm in QueryParser.jj calls) when they all carry the default operator's occur and cover the same fields, and restores the test expectations #16446 changed. Our minimal repro fails on main 781025d6fe32, with and without assertions. The PR's CHANGES entry is under 11.0.0. Novelty stays new: #16950 is the hunt's own issue and links this list. This site files nothing upstream.
 
 ## What it shows
 
@@ -22,7 +22,7 @@ Expected `apple banana the AND cherry` to parse like `apple banana AND cherry` (
 
 ## Run it
 
-- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
+- Tested on Lucene main 141dd7d501be (a commit of 2026-12-03): still reproduces.
 - Tested on Lucene main 645d4fe14a20 (a commit of 2026-10-28): reproduced.
 - Recorded outcome of run 1 on Lucene main 645d4fe14a20: 1 test(s) run, 1 failed.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).

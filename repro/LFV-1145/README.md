@@ -21,7 +21,7 @@ You index 16 documents with NumericDocValuesField values 0..15 on the default co
 
 ## Run it
 
-- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
+- Tested on Lucene main 141dd7d501be (a commit of 2026-12-03): still reproduces.
 - Tested on Lucene main 5adff78bb168 (a commit of 2026-11-02): reproduced.
 - The finding shows only with Lucene's Panama (SIMD) provider. The commands below enable it for the test JVM (--add-modules jdk.incubator.vector). For the Gradle alternative at the end of this page the module is lucene/core, and the command needs -Ptests.defaultvectorization=true: ./gradlew :lucene:core:test --tests org.apache.lucene.index.TestReversedRangeIntoBitSet -Ptests.seed=DEADBEEF -Ptests.defaultvectorization=true fails with java.lang.AssertionError: expected:&lt;0&gt; but was:&lt;1&gt;, and without that property Lucene's local default test options run the scalar provider and the test passes (both run on main 9e9140c43b08 on 2026-11-29).
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).

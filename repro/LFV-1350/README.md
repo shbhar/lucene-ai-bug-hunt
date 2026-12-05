@@ -22,7 +22,7 @@ You lower the clause limit to 2 (IndexSearcher.setMaxClauseCount(2)), add terms 
 ## Run it
 
 - Tested on Lucene main 5adff78bb168 (a commit of 2026-11-02): fails with assertions on and off (the rejected term f:c is still in the built query).
-- This finding was re-run on Lucene main a20960887bdb on 2026-11-30: still reproduces.
+- This finding was re-run on Lucene main 141dd7d501be on 2026-12-03: still reproduces.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).
 - Seeds: a rerun with the same seed replays the same random choices. Assertions off (-da -dsa -Dtests.asserts=false) is the production-like setting.
 

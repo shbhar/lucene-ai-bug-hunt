@@ -12,7 +12,7 @@ Each code version is modelled by WHERE each of three components takes its M from
 
 and whether reused (copied) lists are pruned on copy.
 
-File:line table (branch_10_6 head 4ae946e5a9b = branch_10x head 657014b3c57 for these files; 10.5.2
+File:line table (branch_10_6 at 4ae946e5a9b = branch_10x at 657014b3c57 for these files; 10.5.2
 has the same lines at the offsets shown in brackets; main = a9779ef3c193):
 
   model element                    | 10.x line                                         | main line

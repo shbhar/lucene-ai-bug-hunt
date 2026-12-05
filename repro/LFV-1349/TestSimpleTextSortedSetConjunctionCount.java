@@ -56,7 +56,7 @@ public class TestSimpleTextSortedSetConjunctionCount extends LuceneTestCase {
                 .add(new FieldExistsQuery("f"), Occur.FILTER)
                 .add(new FieldExistsQuery("g"), Occur.FILTER)
                 .build();
-        // expected 1 (only doc 4400 has both fields); on 10.6.0 and main this throws
+        // expected 1 (only doc 4400 has both fields); on 10.6.0, and on main before upstream's fix #17107, this throws
         // ArrayIndexOutOfBoundsException from the SortedSetSelector MIN view
         assertEquals(1, searcher.count(query));
       }

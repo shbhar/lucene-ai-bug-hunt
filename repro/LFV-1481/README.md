@@ -1,19 +1,21 @@
-# JoinUtil's global-ordinals join with ScoreMode.None and a min or max filter scores every hit 0 instead of 1 since #16805 (main only), so a boost on the join has no effect
+# JoinUtil's global-ordinals join with ScoreMode.None and a min or max filter scored every hit 0 instead of 1, so a boost on the join had no effect: on main from #16805 and on branch_11x from its backport of 2026-12-03, until upstream's fix #17117 of 2026-12-03
 
 Finding LFV-1481 · Area: join / JoinUtil global-ordinals join: the score of a ScoreMode.None join that has a min/max filter (GlobalOrdinalsWithScoreQuery, GlobalOrdinalsWithScoreCollectorManager) · Priority: low · Impact: minor · Novelty: new
 
 Finding page: [https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-1481.html](https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-1481.html)
 
-AI-assisted finding, confirmed by automated checks, not yet triaged by a human Lucene committer. This site files nothing upstream.
+AI-assisted finding, confirmed by automated checks. Upstream status: Fixed, by javanna (PR #17117) on 2026-12-03 (https://github.com/apache/lucene/pull/17117). javanna fixed it in PR #17117 (opened and merged into main on 2026-12-03 as 141dd7d501be; picked onto branch_11x on the same day as 94566db3c915): the change gives GlobalOrdinalsWithScoreCollectorManager.score() a case for ScoreMode.None that returns 1 and adds a test to TestJoinUtil. The PR's description names #16805 as the change that introduced the defect. The row's test fails on builds of 5751975bba64 and b755612745be, the commits before the fix on main and before its pick on branch_11x, and passes on builds of 141dd7d501be and 94566db3c915, with and without assertions (run on 2026-12-03). This site files nothing upstream.
+
+Fixed upstream: [#17117](https://github.com/apache/lucene/pull/17117) (commit [141dd7d501be](https://github.com/apache/lucene/commit/141dd7d501be51ad3d25f7d614d91c0e7744b531)), merged 2026-12-03; also on branch_11x ([94566db3c915](https://github.com/apache/lucene/commit/94566db3c915)).
 
 ## What it shows
 
-You build a global-ordinals join with JoinUtil.createJoinQuery and ScoreMode.None and ask for at least two "from" documents (min = 2); one "to" document has two, so it matches, and you expect the hit to score what the same join scores it without the min/max filter: the constant 1 (times any boost), as on 10.6.0 and every earlier release. Instead, on main since #16805, the hit scores 0.0: the query now asks the collector manager for the score, and for ScoreMode.None the manager reads an empty score array and returns its unset value 0, while the old 'return 1f;' is still in the file with no caller. The hits and counts stay right, but a boost on the join has no effect (0 times the boost), explain() reports 0, and a join clause next to other scoring clauses no longer ranks the joined documents higher.
+You built a global-ordinals join with JoinUtil.createJoinQuery and ScoreMode.None on main or branch_11x before upstream's fix of 2026-12-03 (#17117) and asked for at least two "from" documents (min = 2); one "to" document had two, so it matched, and you expected the hit to score what the same join scores it without the min/max filter: the constant 1 (times any boost), as on 10.6.0 and every earlier release. Instead the hit scored 0.0, on main from #16805 and on branch_11x from its backport of 2026-12-03: the query asked the collector manager for the score, and for ScoreMode.None the manager read an empty score array and returned its unset value 0, while the old 'return 1f;' was still in the file with no caller. The hits and counts stayed right, but a boost on the join had no effect (0 times the boost), explain() reported 0, and a join clause next to other scoring clauses no longer ranked the joined documents higher.
 
 ## Expected vs actual
 
-- Expected: Both joins score their one hit the same: 1.0 with and without `min = 2`, as on 10.6.0 and on `branch_11x` at `daa54f2e0cd3` (run on 2026-11-14).
-- Actual: The join with `min = 2` scores the hit 0.0: `expected:<1.0> but was:<0.0>` at line 56, with assertions on and off.
+- Expected: Both joins score their one hit the same: 1.0 with and without `min = 2`, as on 10.6.0 and on `branch_11x` before #16805 reached it (at `c7be6707a9e4`, run on 2026-12-03).
+- Actual: Before upstream's fix of 2026-12-03 the join with `min = 2` scored the hit 0.0: `expected:<1.0> but was:<0.0>` at line 56, with assertions on and off (main `781025d6fe32`, run on 2026-11-14; main `5751975bba64` and `branch_11x` `b755612745be`, run on 2026-12-03). On builds with the fix, main `141dd7d501be` and `branch_11x` `94566db3c915`, the test passes (run on 2026-12-03).
 
 ## Files
 
@@ -21,9 +23,8 @@ You build a global-ordinals join with JoinUtil.createJoinQuery and ScoreMode.Non
 
 ## Run it
 
-- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
 - Tested on Lucene main 781025d6fe32 (a commit of 2026-11-13): reproduced.
-- What the test does: it indexes one "to" document and two "from" documents that share one join value and compares the score of the ScoreMode.None join with min = 2 with the score of the same join without a min/max filter. It fails because the filtered join scores 0.0 where the unfiltered join scores 1.0. The effects on a boost, on explain() and on ranking named above follow from that score and are not part of this test. Only main has the change: on a build of branch_11x (run on 9d2b5a15427a, 2026-11-17) and on the 10.6.0 release the test passes, with assertions on and off; on main 9965d34e3c77 it fails as described.
+- What the test does: it indexes one "to" document and two "from" documents that share one join value and compares the score of the ScoreMode.None join with min = 2 with the score of the same join without a min/max filter. On a build with the defect it fails because the filtered join scores 0.0 where the unfiltered join scores 1.0. The effects on a boost, on explain() and on ranking named above follow from that score and are not part of this test. The test shows the defect on main from e0a3a951e7ef (#16805) to 5751975bba64 and on branch_11x from 2762eafc083e (the backport of #16805) to b755612745be: on builds of 5751975bba64 and of 2762eafc083e it failed as described, with assertions on and off (run on 2026-12-03). Since upstream's fix #17117 of 2026-12-03 it passes: on builds of main 141dd7d501be and of branch_11x 94566db3c915, as on the 10.6.0 release and on a build of branch_11x c7be6707a9e4, the commit before the backport, with assertions on and off (run on 2026-12-03).
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).
 - Seeds: a rerun with the same seed replays the same random choices. Assertions off (-da -dsa -Dtests.asserts=false) is the production-like setting.
 

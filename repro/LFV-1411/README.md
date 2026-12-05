@@ -21,7 +21,7 @@ An application indexes with a stored-fields format built on the public Lucene90C
 
 ## Run it
 
-- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
+- Tested on Lucene main 141dd7d501be (a commit of 2026-12-03): still reproduces.
 - Tested on Lucene main f794ff5a505c (a commit of 2026-11-06): reproduced.
 - This test fails only with assertions enabled: run the java command below with -ea -esa -Dtests.asserts=true in place of -da -dsa -Dtests.asserts=false. With assertions off it passes, because the bulk copy itself is correct.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).

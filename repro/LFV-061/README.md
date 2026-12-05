@@ -4,7 +4,7 @@ Finding LFV-061 · Area: search / HNSW · Priority: low · Impact: silent wrong 
 
 Finding page: [https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-061.html](https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-061.html)
 
-AI-assisted finding, confirmed by automated checks, not yet triaged by a human Lucene committer. This site files nothing upstream.
+AI-assisted finding, confirmed by automated checks. Upstream status: Fix in progress, by qidaye (PR #17106, open when read on 2026-12-02) on 2026-12-02 (https://github.com/apache/lucene/pull/17106). PR #17106 (qidaye, opened 2026-12-02: 'Fix HNSW insertion retry scoring against the wrong node'; open when read on 2026-12-02) changes HnswGraphBuilder.java and HnswGraphTestCase.java; its description says: 'the retry searches with the wrong query vector: the neighbors chosen on the new levels can be wrong, and the stored neighbor scores are wrong'. This site files nothing upstream.
 
 ## What it shows
 
@@ -22,7 +22,7 @@ Expected every stored neighbour score to be sim(owner, neighbour), e.g. level 1:
 
 ## Run it
 
-- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
+- Tested on Lucene main 141dd7d501be (a commit of 2026-12-03): still reproduces.
 - Tested on Lucene main 645d4fe14a20 (a commit of 2026-10-28): reproduced.
 - Recorded outcome of run 1 on Lucene main 645d4fe14a20: 1 test(s) run, 1 failed.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).

@@ -21,7 +21,7 @@ In no release: 10.6.0 does not have it and 11.0.0 would be the first release wit
 
 ## Run it
 
-- Tested on Lucene main a20960887bdb (a commit of 2026-11-30): still reproduces.
+- Tested on Lucene main 141dd7d501be (a commit of 2026-12-03): still reproduces.
 - Tested on Lucene main 781025d6fe32 (a commit of 2026-11-13): reproduced.
 - In no release when read on 2026-11-26: the test fails on builds of Lucene main 781025d6fe32 and of branch_11x daa54f2e0cd3, with and without assertions (run on 2026-11-15; a build of branch_11x 4e8fd3dc3bc4 fails it too, run on 2026-11-26), and passes on the 10.6.0 release jars. It is a generated data table that fell behind on main, not a logic error: main and branch_11x carry the top-level-domain table of 2026-06-19, the 10.6.0 release carries the table of 2026-09-03, and the two differ in one entry, 'web'. What the test does: it gives 'user@example.web' to new UAX29URLEmailTokenizer() and expects what 10.6.0 returns, the one token user@example.web of type &lt;EMAIL&gt;. On main and branch_11x the tokenizer returns the two tokens user and example.web, so the test fails with 'term 0 expected:&lt;user[@example.web]&gt; but was:&lt;user[]&gt;'. The releases before 10.6.0 fail it too (run on 10.5.2 and 9.12.3): their tables are older than the domain, which IANA delegated on 2026-07-23; that is the ordinary age of a snapshot and not this finding. The test uses no randomness and no index.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).
