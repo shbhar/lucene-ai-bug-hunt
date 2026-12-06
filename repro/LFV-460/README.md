@@ -4,7 +4,7 @@ Finding LFV-460 · Area: index / IndexWriter statistics (soft deletes) · Priori
 
 Finding page: [https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-460.html](https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-460.html)
 
-AI-assisted finding, confirmed by automated checks. Upstream status: Fix in progress, by Di Wu (diwu-sf; PR #17006, open when read on 2026-12-02) on 2026-11-07 (https://github.com/apache/lucene/pull/17006). PR #17006 (diwu-sf, opened 2026-11-07; last commit of 2026-11-10; open when read on 2026-12-02) lists this as its item 4: hasDeletions() returns false for a segment that only has soft deletes when the writer has no reader on it. hasDeletions() now asks numDeletedDocs(info) for every segment. The repro fails on main 781025d6fe32 (run on 2026-11-14, with and without assertions). The pull request's description does not cite this list (read on 2026-12-01). The owner (shbhar) linked this row there on 2026-11-07. This site files nothing upstream.
+AI-assisted finding, confirmed by automated checks. Upstream status: Fix in progress, by Di Wu (diwu-sf; PR #17006, open when read on 2026-12-02) on 2026-11-07 (https://github.com/apache/lucene/pull/17006). PR #17006 (diwu-sf, opened 2026-11-07; last commit of 2026-11-10; open when read on 2026-12-02) lists this as its item 4: hasDeletions() returns false for a segment that only has soft deletes when the writer has no reader on it. hasDeletions() now asks numDeletedDocs(info) for every segment. The repro fails on main 781025d6fe32 (run on 2026-11-14, with and without assertions). The owner (shbhar) linked this row on the pull request on 2026-11-07. This site files nothing upstream.
 
 ## What it shows
 

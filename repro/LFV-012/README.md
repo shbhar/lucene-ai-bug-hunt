@@ -4,7 +4,7 @@ Finding LFV-012 · Area: index / IndexWriter NRT · Priority: low · Impact: sil
 
 Finding page: [https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-012.html](https://shbhar.github.io/lucene-ai-bug-hunt/bugs/LFV-012.html)
 
-AI-assisted finding, confirmed by automated checks. Upstream status: Fix in progress, by diwu-sf (author of PR #16923, open when read on 2026-12-02; not a Lucene committer) on 2026-11-10 (https://github.com/apache/lucene/pull/16923). PR #16923 (diwu-sf, opened 2026-10-27) fixes the isCurrent() symptom and names this finding in its description. With its change, once the writer is closed, StandardDirectoryReader#isCurrent also requires an NRT reader to be on the latest commit generation. Our minimal repro and the rollback and close-without-commit tests fail on main 781025d6fe32, with and without assertions (runs of 2026-11-14). State read on 2026-12-02: the pull request is open; mikemccand submitted review comments on it on 2026-11-30. This site files nothing upstream.
+AI-assisted finding, confirmed by automated checks. Upstream status: Fix in progress, by diwu-sf (author of PR #16923, open when read on 2026-12-02; not a Lucene committer) on 2026-11-10 (https://github.com/apache/lucene/pull/16923). PR #16923 (diwu-sf, opened 2026-10-27) fixes the isCurrent() symptom. With its change, once the writer is closed, StandardDirectoryReader#isCurrent also requires an NRT reader to be on the latest commit generation. Our minimal repro and the rollback and close-without-commit tests fail on main 781025d6fe32, with and without assertions (runs of 2026-11-14). State read on 2026-12-02: the pull request is open; mikemccand submitted review comments on it on 2026-11-30. This site files nothing upstream.
 
 ## What it shows
 

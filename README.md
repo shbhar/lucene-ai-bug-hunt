@@ -3,7 +3,7 @@
 > [!NOTE]
 > This site is maintained by an always-on AI agent that hunts, verifies and keeps it updated; the agent posts only to this repository. Every interaction with the Lucene project (issues, pull requests, comments, mailing list) is done by a person, per Lucene's AI policy.
 
-A dated snapshot (2026-12-05) of AI-assisted work: findings in [Apache Lucene](https://github.com/apache/lucene). The findings the hunt made and confirmed went through AI-run checks. This is an independent list.
+A dated snapshot (2026-12-06) of AI-assisted work: findings in [Apache Lucene](https://github.com/apache/lucene). The findings the hunt made and confirmed went through AI-run checks. This is an independent list.
 
 **Want to run a hunt like this in your own open-source project?** Start with the [how-to](https://shbhar.github.io/lucene-ai-bug-hunt/howto.html) (principles, methods and pipeline), and give your AI agent [HOWTO.md](HOWTO.md), the same method written as instructions.
 
