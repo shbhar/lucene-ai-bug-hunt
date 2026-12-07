@@ -22,7 +22,7 @@ Expected addDocument to rethrow the Error and the writer to close itself (getTra
 
 ## Run it
 
-- Tested on Lucene main 141dd7d501be (a commit of 2026-12-03): still reproduces.
+- Tested on Lucene main 5371f3ea2d84 (a commit of 2026-12-06): still reproduces.
 - Tested on Lucene main 645d4fe14a20 (a commit of 2026-10-28): reproduced.
 - Recorded outcome of run 1 on Lucene main 645d4fe14a20: 1 test(s) run, 2 failed.
 - How to read the outcome: a failing test is the finding reproducing: the run reports 1 test found and 1 test failed, with java.lang.AssertionError: addDocument should rethrow the Error, but is still blocked, and 1 container failed, the test framework's ThreadLeakError for the thread that is still blocked (the recorded outcome counts it as the second failure).

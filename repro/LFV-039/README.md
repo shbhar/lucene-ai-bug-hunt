@@ -19,7 +19,7 @@ You call equals(null) on a KeywordAttributeImpl or MutableValue, or compare a Sh
 
 ## Run it
 
-- Tested on Lucene main 141dd7d501be (a commit of 2026-12-03): still reproduces.
+- Tested on Lucene main 5371f3ea2d84 (a commit of 2026-12-06): still reproduces.
 - Tested on Lucene main b83101cdd2 (a commit of 2026-10-23): reproduced.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).
 - Seeds: a rerun with the same seed replays the same random choices. Assertions off (-da -dsa -Dtests.asserts=false) is the production-like setting.

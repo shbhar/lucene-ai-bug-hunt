@@ -21,7 +21,7 @@ You index a point stored at longitude -0.0 (for example parsed from 'POINT(-0 5)
 
 ## Run it
 
-- Tested on Lucene main 141dd7d501be (a commit of 2026-12-03): still reproduces.
+- Tested on Lucene main 5371f3ea2d84 (a commit of 2026-12-06): still reproduces.
 - Tested on Lucene main e1faeba08bde (a commit of 2026-11-02): reproduced.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).
 - Seeds: a rerun with the same seed replays the same random choices. Assertions off (-da -dsa -Dtests.asserts=false) is the production-like setting.

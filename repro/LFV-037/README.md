@@ -24,7 +24,7 @@ Expected: the open after A1 closed shares the open arena A2 (63 permits left). A
 
 - Tested on Lucene main 645d4fe14a20 (a commit of 2026-10-28): reproduced.
 - Recorded outcome of run 1 on Lucene main 645d4fe14a20: 1 test(s) run, 1 failed.
-- This finding was re-run on Lucene main 141dd7d501be on 2026-12-03: it no longer reproduces there; in the commands below, V=12.0.0-SNAPSHOT on a build of main 141dd7d501be.
+- This finding was re-run on Lucene main 5371f3ea2d84 on 2026-12-06: it no longer reproduces there; in the commands below, V=12.0.0-SNAPSHOT on a build of main 5371f3ea2d84.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).
 - Seeds: a rerun with the same seed replays the same random choices. Assertions off (-da -dsa -Dtests.asserts=false) is the production-like setting.
 

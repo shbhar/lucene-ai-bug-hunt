@@ -23,7 +23,7 @@ Expected `addIndexes` to succeed; actual with `-ea`: `AssertionError: only sort 
 
 ## Run it
 
-- Tested on Lucene main 141dd7d501be (a commit of 2026-12-03): still reproduces.
+- Tested on Lucene main 5371f3ea2d84 (a commit of 2026-12-06): still reproduces.
 - Tested on Lucene main 645d4fe14a20 (a commit of 2026-10-28): reproduced.
 - Recorded outcome of run 1 on Lucene main 645d4fe14a20: 1 test(s) run, 1 failed.
 - Not new in 11.0: each case of this finding fails on 10.6.0 and on older releases. TestSortingCodecReaderParentField.java (run 1) shows the parent-field case (9.10.0 and later); the outcomes recorded above are of this test. TestSortingCodecReaderSoftDeletes.java (run 2) shows the soft-deletes case (8.7.0 and later): run on 2026-12-02 with -ea it failed 1 of 1 with 'only sort fields should be cached twice but [_soft] is not a sort field', and passed with -da, on main a64e1036d532, branch_11x 52f15cb85b45, branch_10_6 122cc01ef00c, 10.6.0, 10.5.2 and 10.4.0. Its NoMergePolicy keeps the three documents in an order that the sort changes; a soft-deleted document is not needed, the soft-deletes field in the segment's field infos is enough. The third case (a field read by a custom index-sort key) has no file here.

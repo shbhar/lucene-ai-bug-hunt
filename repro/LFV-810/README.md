@@ -21,7 +21,7 @@ You nest a repeated pair inside another interval operator, for example ordered(o
 
 ## Run it
 
-- Tested on Lucene main 141dd7d501be (a commit of 2026-12-03): still reproduces.
+- Tested on Lucene main 5371f3ea2d84 (a commit of 2026-12-06): still reproduces.
 - Tested on Lucene main a9779ef3c193 (a commit of 2026-10-26): reproduced.
 - The Expected and Actual lines quote the one-method test that the finding page shows (TestNestedRepeatMaxGaps.java in this folder), which counts hits. The class that the recipe runs, TestRepeatedNestedSourceGaps, has two tests; each fails at its assertion on the gaps() that the parent reports over the repeated pair (0 expected, 1 reported). Run on 2026-11-28 on Lucene main 9e9140c43b08, with and without assertions: 2 tests found, 2 tests failed.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).

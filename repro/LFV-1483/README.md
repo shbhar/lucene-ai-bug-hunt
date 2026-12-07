@@ -21,7 +21,7 @@ You build an interval source over a range or a prefix of terms with Intervals.ra
 
 ## Run it
 
-- Tested on Lucene main 141dd7d501be (a commit of 2026-12-03): still reproduces.
+- Tested on Lucene main 5371f3ea2d84 (a commit of 2026-12-06): still reproduces.
 - Tested on Lucene main 781025d6fe32 (a commit of 2026-11-13): reproduced.
 - What the test does: it calls Intervals.range with the two-byte bound {01 F4} and asserts that a source comes back; it indexes nothing and runs no search, and it fails with the ArrayIndexOutOfBoundsException thrown by that call. Intervals.prefix, the other bounds and the comparison with TermRangeQuery named above are not part of this test.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).

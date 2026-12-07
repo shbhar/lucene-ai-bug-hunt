@@ -21,7 +21,7 @@ You join parent documents to their children with JoinUtil.createJoinQuery(joinFi
 
 ## Run it
 
-- Tested on Lucene main 141dd7d501be (a commit of 2026-12-03): still reproduces.
+- Tested on Lucene main 5371f3ea2d84 (a commit of 2026-12-06): still reproduces.
 - Tested on Lucene main 781025d6fe32 (a commit of 2026-11-13): reproduced.
 - What the test does: it runs a ScoreMode.Total join over a one-segment index of one parent and two children that score 1 each, with a searcher that allows segment partitions; it asserts a parent score of 2.0 and gets 1.0. It forces the schedule that shows the finding: the score() of its child query waits, for at most 5 seconds, until both children are being scored at once, so two threads have each read the parent's stored score before either adds to it. Lost hits, infinite scores and the min/max filter named in the title are not part of this test. On a build of branch_11x at 2762eafc083e (the backport of #16805) the test fails the same way, and on a build of the branch commit before it, c7be6707a9e4, and on the 10.6.0 release it passes, each with assertions on and off (run on 2026-12-03).
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).

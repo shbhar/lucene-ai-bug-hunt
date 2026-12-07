@@ -25,6 +25,7 @@ You built a global-ordinals join with JoinUtil.createJoinQuery and ScoreMode.Non
 
 - Tested on Lucene main 781025d6fe32 (a commit of 2026-11-13): reproduced.
 - What the test does: it indexes one "to" document and two "from" documents that share one join value and compares the score of the ScoreMode.None join with min = 2 with the score of the same join without a min/max filter. On a build with the defect it fails because the filtered join scores 0.0 where the unfiltered join scores 1.0. The effects on a boost, on explain() and on ranking named above follow from that score and are not part of this test. The test shows the defect on main from e0a3a951e7ef (#16805) to 5751975bba64 and on branch_11x from 2762eafc083e (the backport of #16805) to b755612745be: on builds of 5751975bba64 and of 2762eafc083e it failed as described, with assertions on and off (run on 2026-12-03). Since upstream's fix #17117 of 2026-12-03 it passes: on builds of main 141dd7d501be and of branch_11x 94566db3c915, as on the 10.6.0 release and on a build of branch_11x c7be6707a9e4, the commit before the backport, with assertions on and off (run on 2026-12-03).
+- This finding was re-run on Lucene main 5371f3ea2d84 on 2026-12-06: it no longer reproduces there.
 - How to read the outcome: a failing test is the finding reproducing (the failure message states expected against actual, or names the exception that was thrown).
 - Seeds: a rerun with the same seed replays the same random choices. Assertions off (-da -dsa -Dtests.asserts=false) is the production-like setting.
 
